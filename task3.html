@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial of Numbers</title>
+</head>
+<body>
+
+    <h2>Task 3 - Factorial of N Numbers</h2>
+
+    <script>
+        let n = 5;
+        let numbers = [];
+
+        for(let i = 1; i <= n; i++) {
+            numbers.push(i);
+        }
+
+        let factorial = numbers.reduce((acc, a) => acc * a, 1);
+
+        document.write("Array: " + numbers);
+        document.write("<br> Factorial: " + factorial);
+    </script>
+
+</body>
+</html>

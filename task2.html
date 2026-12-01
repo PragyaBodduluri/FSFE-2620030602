@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sum of Numbers</title>
+</head>
+<body>
+
+    <h2>Task 2 - Sum of N Numbers</h2>
+
+    <script>
+        let n = 10;
+        let numbers = [];
+
+        for(let i = 1; i <= n; i++) {
+            numbers.push(i);
+        }
+
+        let sum = numbers.reduce((acc, a) => acc + a, 0);
+
+        document.write("Array: " + numbers);
+        document.write("<br> Sum: " + sum);
+    </script>
+
+</body>
+</html>
