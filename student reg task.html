@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration</title>
+
+<style>
+body {
+font-family: Arial;
+background: #eee;
+}
+
+.box {
+width: 300px;
+margin: auto;
+padding: 20px;
+background: white;
+}
+
+input:not([type="checkbox"]), select {
+width: 100%;
+padding: 8px;
+margin: 5px 0;
+box-sizing: border-box;
+}
+
+button {
+padding: 8px;
+margin-top: 10px;
+cursor: pointer;
+}
+
+.card {
+background: white;
+padding: 15px;
+margin: 15px auto;
+width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Student Registration</h2>
+
+<form id="form">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="text" id="roll" placeholder="Roll Number" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<select id="course" required>
+<option value="">Select Course</option>
+<option value="B.Tech">B.Tech</option>
+<option value="B.Sc">B.Sc</option>
+<option value="BCA">BCA</option>
+<option value="MCA">MCA</option>
+</select>
+
+<p>Skills:</p>
+
+<label><input type="checkbox" class="skill" value="HTML"> HTML</label>
+<label><input type="checkbox" class="skill" value="CSS"> CSS</label>
+<label><input type="checkbox" class="skill" value="JavaScript"> JavaScript</label>
+
+<br>
+
+<button type="submit">Register</button>
+<button type="reset">Clear</button>
+
+</form>
+</div>
+
+<div id="output"></div>
+
+<script>
+
+const form = document.getElementById("form");
+const output = document.getElementById("output");
+
+// Get saved students
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+// Display students
+function display() {
+
+output.innerHTML = "";
+
+students.forEach(function(s, index) {
+
+output.innerHTML += `
+<div class="card">
+<h3>Student ${index + 1}</h3>
+<p>Name: ${s.name}</p>
+<p>Roll Number: ${s.roll}</p>
+<p>Email: ${s.email}</p>
+<p>Course: ${s.course}</p>
+<p>Skills: ${s.skills.join(", ") || "None"}</p>
+
+<button onclick="removeStudent(${index})">
+Remove
+</button>
+</div>
+`;
+
+});
+
+}
+
+// Register student
+form.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+let skills = [];
+
+document.querySelectorAll(".skill:checked").forEach(function(s) {
+skills.push(s.value);
+});
+
+let student = {
+
+name: document.getElementById("name").value,
+roll: document.getElementById("roll").value,
+email: document.getElementById("email").value,
+course: document.getElementById("course").value,
+skills: skills
+
+};
+
+students.push(student);
+
+// Save all details
+localStorage.setItem("students", JSON.stringify(students));
+
+display();
+
+form.reset();
+
+});
+
+// Remove student
+function removeStudent(index) {
+
+students.splice(index, 1);
+
+localStorage.setItem("students", JSON.stringify(students));
+
+display();
+
+}
+
+// Display saved data when page opens
+display();
+
+</script>
+
+</body>
+</html>
